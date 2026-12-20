@@ -8,6 +8,21 @@
   --golge: 0 4px 12px rgba(0, 0, 0, 0.1);
   --kose: 12px;
 }
+body.karanlik {
+  --arka-plan: #0f172a;
+  --kart-arka: #1e293b;
+  --yazi-renk: #e2e8f0;
+  --acik-mavi: #1e3a5f;
+}
+
+.tema-dugme {
+  background: none;
+  border: none;
+  font-size: 1.4rem;
+  cursor: pointer;
+  margin-left: auto;
+  margin-right: 16px;
+}
 * {
   margin: 0;
   padding: 0;
