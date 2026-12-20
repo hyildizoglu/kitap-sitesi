@@ -144,6 +144,43 @@ footer {
   background: var(--acik-mavi);
   color: var(--yazi-renk);
 }
+.sayfa-baslik {
+  text-align: center;
+  padding: 40px 20px 24px;
+}
+
+.kitap-listesi {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 20px 60px;
+}
+
+.kitap-kart {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 24px;
+  background: var(--kart-arka);
+  padding: 20px;
+  margin-bottom: 24px;
+  border-radius: var(--kose);
+  box-shadow: var(--golge);
+}
+
+.kitap-kart img {
+  width: 160px;
+  height: 240px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.kitap-kart h3 {
+  color: var(--ana-renk);
+  margin-bottom: 8px;
+}
+
+.kitap-kart p {
+  margin-bottom: 8px;
+}
 /* Tablet */
 @media (max-width: 900px) {
   .ozellikler {
@@ -178,5 +215,9 @@ footer {
 
   .giris-bolumu h1 {
     font-size: 1.8rem;
+  }
+    .kitap-kart {
+    grid-template-columns: 1fr;
+    justify-items: center;
   }
 }
