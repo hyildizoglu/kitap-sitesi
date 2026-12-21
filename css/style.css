@@ -286,8 +286,49 @@ button.dugme {
   background: var(--acik-mavi);
   border-radius: 8px;
 }
-/* Tablet */
+/* Listede arama ve kart düğmeleri */
+.liste-arama {
+  max-width: 900px;
+  margin: 0 auto 20px;
+  padding: 0 20px;
+}
 
+.liste-arama input {
+  width: 100%;
+  padding: 12px;
+  font-size: 1rem;
+  border: 1px solid var(--ana-renk);
+  border-radius: 8px;
+}
+
+.kart-dugmeleri {
+  display: flex;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.kart-dugmeleri button {
+  padding: 8px 16px;
+  font-size: 0.95rem;
+  color: var(--yazi-renk);
+  background: var(--acik-mavi);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.kart-dugmeleri button:hover,
+.kart-dugmeleri button:focus {
+  background: var(--ana-renk);
+  color: white;
+}
+
+.kart-dugmeleri .favori-secili {
+  background: #facc15;
+  color: #1e293b;
+}
+/* Tablet */
 @media (max-width: 900px) {
   .ozellikler {
     grid-template-columns: repeat(2, 1fr);
