@@ -230,6 +230,62 @@ footer {
   height: 150px;
   object-fit: cover;
 }
+/* Kitap ekleme formu */
+.gizli {
+  display: none;
+}
+
+button.dugme {
+  border: none;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.sonuc-kart .dugme {
+  margin-top: 8px;
+  padding: 6px 20px;
+}
+
+.kitap-formu {
+  margin-top: 20px;
+  padding: 20px;
+  background: var(--kart-arka);
+  border-radius: 8px;
+}
+
+.kitap-formu label {
+  display: block;
+  margin-top: 12px;
+  font-weight: bold;
+}
+
+.kitap-formu input,
+.kitap-formu textarea {
+  width: 100%;
+  padding: 10px;
+  font-family: inherit;
+  font-size: 1rem;
+  border: 1px solid var(--ana-renk);
+  border-radius: 8px;
+}
+
+.kitap-formu .dugme {
+  margin-top: 16px;
+}
+
+.hata {
+  color: #dc2626;
+  font-size: 0.9rem;
+}
+
+.kapak-yok {
+  display: grid;
+  place-items: center;
+  width: 160px;
+  height: 240px;
+  background: var(--acik-mavi);
+  border-radius: 8px;
+}
 /* Tablet */
 
 @media (max-width: 900px) {

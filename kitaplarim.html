@@ -40,6 +40,31 @@
     </form>
     <p class="asistan-mesaj"></p>
     <div class="sonuclar"></div>
+        <form class="kitap-formu gizli" novalidate>
+      <h3>Bilgileri kontrol et</h3>
+
+      <label for="form-ad">Kitabın adı</label>
+      <input type="text" id="form-ad" required>
+      <span class="hata"></span>
+
+      <label for="form-yazar">Yazarı</label>
+      <input type="text" id="form-yazar" required>
+      <span class="hata"></span>
+
+      <label for="form-yil">Yazıldığı yıl</label>
+      <input type="number" id="form-yil" required>
+      <span class="hata"></span>
+
+      <label for="form-konu">Konusu</label>
+      <input type="text" id="form-konu" required placeholder="Örnek: Roman, macera">
+      <span class="hata"></span>
+
+      <label for="form-ozet">Özeti</label>
+      <textarea id="form-ozet" rows="5" required minlength="10"></textarea>
+      <span class="hata"></span>
+
+      <button type="submit" class="dugme">Okuduklarıma ekle</button>
+    </form>
   </section>
 
   <!-- Okudugum kitaplar kart halinde burada görünecek -->
