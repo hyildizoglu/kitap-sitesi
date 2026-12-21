@@ -4,11 +4,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kitaplığım</title>
+    <title>Okuduklarım</title>
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <header>
+<header>
   <nav class="menu">
     <a href="index.html" class="logo">Kitaplığım</a>
     <button class="tema-dugme" aria-label="Temayı değiştir">🌙</button>
@@ -23,17 +23,35 @@
     </ul>
   </nav>
 </header>
-<section class="sayfa-baslik">
-  <h1>Okuduğum Kitaplar</h1>
-  <p>Bugüne kadar okuduğum kitaplar burada.</p>
-</section>
 
-<section class="kitap-listesi"></section>
+<main>
+  <section class="sayfa-baslik">
+    <h1>Okuduğum Kitaplar</h1>
+    <p>Bugüne kadar okuduğum kitaplar burada.</p>
+  </section>
+
+  <!-- Kitapları otomatk olarak internetten bulmak icin bir asistan yaptım -->
+  <section class="asistan">
+    <h2>Kitap Asistanı</h2>
+    <form class="arama-formu">
+      <label for="kitap-adi">Hangi kitabı arayayım?</label>
+      <input type="text" id="kitap-adi" required minlength="2" placeholder="Örnek: Simyacı">
+      <button type="submit" class="dugme">Ara</button>
+    </form>
+    <p class="asistan-mesaj"></p>
+    <div class="sonuclar"></div>
+  </section>
+
+  <!-- Okudugum kitaplar kart halinde burada görünecek -->
+  <section class="kitap-listesi"></section>
+</main>
+
 <footer>
   <p>© 2026 Hayriye Nur Yıldızoğlu · CEN303 Final Projesi</p>
 </footer>
 
 <script src="js/main.js"></script>
 <script src="js/kitaplarim.js"></script>
+<script src="js/asistan.js"></script>
 </body>
 </html>

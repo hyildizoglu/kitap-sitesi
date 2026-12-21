@@ -1,5 +1,5 @@
 const kitapListesi = document.querySelector(".kitap-listesi");
-
+// deneme amaçlı ornek veri ekledim 
 const kitaplar = [
   {
     ad: "Suç ve Ceza",
