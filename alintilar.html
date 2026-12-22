@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alıntılar</title>
+    <link rel="icon" href="img/logo.svg">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+  <nav class="menu">
+    <a href="index.html" class="logo"><img src="img/logo.svg" alt="Kitaplığım logosu">Kitaplığım</a>
+    <button class="tema-dugme" aria-label="Temayı değiştir">🌙</button>
+    <button class="menu-dugme" aria-label="Menüyü aç">&#9776;</button>
+
+    <ul class="menu-liste">
+      <li><a href="index.html">Ana Sayfa</a></li>
+      <li><a href="kitaplarim.html">Okuduklarım</a></li>
+      <li><a href="favoriler.html">Favoriler</a></li>
+      <li><a href="kesfet.html">Keşfet</a></li>
+      <li><a href="alintilar.html">Alıntılar</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <section class="sayfa-baslik">
+    <h1>Alıntı Defterim</h1>
+    <p>Kitaplarda altını çizdiğim cümleler burada.</p>
+  </section>
+
+  <section class="asistan">
+    <h2>Yeni alıntı ekle</h2>
+    <form class="kitap-formu alinti-formu" novalidate>
+      <label for="alinti-yazi">Alıntı</label>
+      <textarea id="alinti-yazi" rows="4" required minlength="5"></textarea>
+      <span class="hata"></span>
+
+      <label for="alinti-kitap">Hangi kitaptan?</label>
+      <input type="text" id="alinti-kitap" list="kitap-onerileri" autocomplete="off" required>
+      <span class="hata"></span>
+      <datalist id="kitap-onerileri"></datalist>
+
+      <label for="alinti-sayfa">Sayfa numarası (istersen)</label>
+      <input type="number" id="alinti-sayfa" min="1">
+
+      <button type="submit" class="dugme">Kaydet</button>
+      <p class="alinti-mesaj" aria-live="polite"></p>
+    </form>
+  </section>
+
+  <!-- Alıntılar alintilar.js ile buraya geliyor -->
+  <section class="alinti-listesi"></section>
+</main>
+
+<footer>
+  <p>© 2026 Hayriye Nur Yıldızoğlu · CEN303 Final Projesi</p>
+</footer>
+
+<script src="js/main.js"></script>
+<script src="js/alintilar.js"></script>
+</body>
+</html>
