@@ -372,6 +372,17 @@ button.dugme {
 .kesfet-listesi h2 {
   font-size: 1.1rem;
 }
+/* Kapak gelene kadar yerinde açık mavi bir kutu yanıp söner */
+.kesfet-listesi img {
+  background: var(--acik-mavi);
+  animation: kapak-bekle 1.2s infinite alternate;
+}
+
+@keyframes kapak-bekle {
+  to {
+    background: var(--arka-plan);
+  }
+}
 /* Tablet */
 @media (max-width: 900px) {
   .ozellikler {
