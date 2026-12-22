@@ -398,6 +398,10 @@ button.dugme {
 .kart-simge {
   font-size: 2rem;
 }
+.daha-fazla {
+  margin-top: 24px;
+  text-align: center;
+}
 /* Tablet */
 @media (max-width: 900px) {
   .ozellikler {

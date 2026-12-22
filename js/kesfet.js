@@ -2,7 +2,13 @@ const turDugmeleri = document.querySelector(".tur-dugmeleri");
 const kesfetMesaj = document.querySelector(".kesfet-mesaj");
 const kesfetListesi = document.querySelector(".kesfet-listesi");
 
+const dahaDugme = document.querySelector(".daha-fazla button");
+
+let secilenTur = null; // en son basılan tür
+let sayfa = 1;         // kaçıncı sayfadayız
+let sonIstek = 0;      // en son yapılan isteğin numarası
 // Düğmede yazan ad ve sitenin anladığı İngilizce karşılığı
+
 const kitapTurleri = [
   { ad: "Fantastik", kod: "fantasy" },
   { ad: "Polisiye", kod: "mystery" },
@@ -14,8 +20,11 @@ const kitapTurleri = [
 ];
 
 // Seçilen türde Türkçeye çevrilmiş kitapları getirir
-async function turdenKitapGetir(kod) {
-  const adres = "https://openlibrary.org/search.json?limit=8&lang=tr&fields=key,title,author_name,first_publish_year,cover_i,editions&q=" + encodeURIComponent("subject:" + kod + " language:tur");
+async function turdenKitapGetir(kod, sayfa) {
+  const adres = "https://openlibrary.org/search.json?limit=12&page=" + sayfa
+    + "&lang=tr&fields=key,title,author_name,first_publish_year,cover_i,editions&q="
+    + encodeURIComponent("subject:" + kod + " language:tur");
+
   const cevap = await fetch(adres);
 
   if (!cevap.ok) {
@@ -62,33 +71,60 @@ function kesfetKartiOlustur(kitap) {
   return kart;
 }
 
-// Türe basınca kitapları ekrana getirir
-async function turuGoster(tur, basilanDugme) {
+// Seçili türün sıradaki kitaplarını getirip listenin sonuna ekler
+async function kitaplariGetir() {
+  sonIstek++;
+  const istekNo = sonIstek;
+
+  dahaDugme.disabled = true;
+  dahaDugme.textContent = "Getiriliyor...";
+
+  try {
+    const kitaplar = await turdenKitapGetir(secilenTur.kod, sayfa);
+
+    // Beklerken başka türe basıldıysa bu sonucu gösterme
+    if (istekNo !== sonIstek) {
+      return;
+    }
+
+    kitaplar.forEach(function (kitap) {
+      kesfetListesi.append(kesfetKartiOlustur(kitap));
+    });
+
+    kesfetMesaj.textContent = secilenTur.ad + " türünden öneriler:";
+    dahaDugme.textContent = "Daha fazla göster";
+    dahaDugme.classList.toggle("gizli", kitaplar.length < 12); // kitap bittiyse düğmeyi gizle
+    sayfa++;
+  } catch (hata) {
+    if (istekNo !== sonIstek) {
+      return;
+    }
+
+    kesfetMesaj.textContent = "Bir sorun oluştu, internet bağlantını kontrol edip tekrar dene.";
+    dahaDugme.textContent = "Tekrar dene";
+    dahaDugme.classList.remove("gizli");
+  }
+
+  dahaDugme.disabled = false;
+}
+
+// Türe basınca listeyi temizler ve baştan başlar
+function turuGoster(tur, basilanDugme) {
   // Önce eski seçimi kaldır, sonra basılan düğmeyi işaretle
   document.querySelectorAll(".tur-dugmeleri button").forEach(function (dugme) {
     dugme.classList.remove("secili");
   });
   basilanDugme.classList.add("secili");
 
+  secilenTur = tur;
+  sayfa = 1;
   kesfetListesi.textContent = "";
   kesfetMesaj.textContent = tur.ad + " kitapları getiriliyor...";
-
-  try {
-    const kitaplar = await turdenKitapGetir(tur.kod);
-
-    // Beklerken başka türe basıldıysa bu sonucu gösterme
-    if (!basilanDugme.classList.contains("secili")) {
-      return;
-    }
-
-    kesfetMesaj.textContent = tur.ad + " türünden öneriler:";
-    kitaplar.forEach(function (kitap) {
-      kesfetListesi.append(kesfetKartiOlustur(kitap));
-    });
-  } catch (hata) {
-    kesfetMesaj.textContent = "Bir sorun oluştu, internet bağlantını kontrol edip tekrar dene.";
-  }
+  dahaDugme.classList.add("gizli");
+  kitaplariGetir();
 }
+
+dahaDugme.addEventListener("click", kitaplariGetir);
 
 // Her tür için bir düğme yap
 kitapTurleri.forEach(function (tur) {
