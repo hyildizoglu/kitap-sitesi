@@ -328,6 +328,50 @@ button.dugme {
   background: #facc15;
   color: #1e293b;
 }
+/* Keşfet */
+.kesfet {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 20px 60px;
+}
+
+.tur-dugmeleri {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.tur-dugmeleri button {
+  padding: 10px 20px;
+  font-size: 1rem;
+  color: var(--yazi-renk);
+  background: var(--acik-mavi);
+  border: none;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.tur-dugmeleri button:hover,
+.tur-dugmeleri button:focus,
+.tur-dugmeleri .secili {
+  background: var(--ana-renk);
+  color: white;
+}
+
+.kesfet-mesaj {
+  margin: 24px 0;
+  text-align: center;
+}
+
+.kesfet-listesi .sonuc-kart {
+  box-shadow: var(--golge);
+}
+
+.kesfet-listesi h2 {
+  font-size: 1.1rem;
+}
 /* Tablet */
 @media (max-width: 900px) {
   .ozellikler {

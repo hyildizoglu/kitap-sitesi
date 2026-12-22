@@ -181,3 +181,12 @@ kitapFormu.addEventListener("submit", function (olay) {
   kitapFormu.classList.add("gizli");
   mesaj.textContent = formAd.value + " okuduklarına eklendi ✓";
 });
+
+
+// Keşfet sayfasından gelindiyse kitabı kendiliğinden ara
+const gelenKitap = new URLSearchParams(location.search).get("ara");
+
+if (gelenKitap) {
+  aramaKutusu.value = gelenKitap;
+  aramaFormu.requestSubmit();
+}

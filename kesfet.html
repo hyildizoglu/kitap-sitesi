@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Keşfet</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+  <nav class="menu">
+    <a href="index.html" class="logo">Kitaplığım</a>
+    <button class="tema-dugme" aria-label="Temayı değiştir">🌙</button>
+    <button class="menu-dugme" aria-label="Menüyü aç">&#9776;</button>
+
+    <ul class="menu-liste">
+      <li><a href="index.html">Ana Sayfa</a></li>
+      <li><a href="kitaplarim.html">Okuduklarım</a></li>
+      <li><a href="favoriler.html">Favoriler</a></li>
+      <li><a href="kesfet.html">Keşfet</a></li>
+      <li><a href="alintilar.html">Alıntılar</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <section class="sayfa-baslik">
+    <h1>Kitap Keşfet</h1>
+    <p>Bir tür seç, sana kitap önereyim.</p>
+  </section>
+
+  <section class="kesfet">
+    <!-- Tür düğmeleri ve kitaplar kesfet.js ile buraya geliyor -->
+    <div class="tur-dugmeleri"></div>
+    <p class="kesfet-mesaj" aria-live="polite">Yukarıdan bir tür seç.</p>
+    <div class="sonuclar kesfet-listesi"></div>
+  </section>
+</main>
+<footer>
+  <p>© 2026 Hayriye Nur Yıldızoğlu · CEN303 Final Projesi</p>
+</footer>
+
+<script src="js/main.js"></script>
+<script src="js/kesfet.js"></script>
+</body>
+</html>
