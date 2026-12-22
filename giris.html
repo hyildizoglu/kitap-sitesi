@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giriş Yap</title>
+    <link rel="icon" href="img/logo.svg">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+  <nav class="menu">
+    <a href="index.html" class="logo"><img src="img/logo.svg" alt="Kitaplığım logosu">Kitaplığım</a>
+    <button class="tema-dugme" aria-label="Temayı değiştir">🌙</button>
+    <button class="menu-dugme" aria-label="Menüyü aç">&#9776;</button>
+
+    <ul class="menu-liste">
+      <li><a href="index.html">Ana Sayfa</a></li>
+      <li><a href="kitaplarim.html">Okuduklarım</a></li>
+      <li><a href="favoriler.html">Favoriler</a></li>
+      <li><a href="kesfet.html">Keşfet</a></li>
+      <li><a href="alintilar.html">Alıntılar</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <section class="sayfa-baslik">
+    <h1>Giriş Yap</h1>
+    <p>Tekrar hoş geldin!</p>
+  </section>
+
+  <section class="uyelik">
+    <form class="kitap-formu giris-formu" novalidate>
+      <label for="giris-ad">Kullanıcı adı</label>
+      <input type="text" id="giris-ad" autocomplete="username" required>
+
+      <label for="giris-sifre">Şifre</label>
+      <input type="password" id="giris-sifre" autocomplete="current-password" required>
+      <span class="hata" aria-live="polite"></span>
+
+      <button type="submit" class="dugme">Giriş Yap</button>
+      <p class="uyelik-gecis">Hesabın yok mu? <a href="kayit.html">Kayıt ol</a></p>
+    </form>
+  </section>
+</main>
+
+<footer>
+  <p>© 2026 Hayriye Nur Yıldızoğlu · CEN303 Final Projesi</p>
+</footer>
+
+<script src="js/main.js"></script>
+<script src="js/uyelik.js"></script>
+</body>
+</html>
