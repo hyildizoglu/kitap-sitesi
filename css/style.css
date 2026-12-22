@@ -383,6 +383,21 @@ button.dugme {
     background: var(--arka-plan);
   }
 }
+/* Logo ve simgeler */
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.logo img {
+  width: 34px;
+  height: 34px;
+}
+
+.kart-simge {
+  font-size: 2rem;
+}
 /* Tablet */
 @media (max-width: 900px) {
   .ozellikler {
