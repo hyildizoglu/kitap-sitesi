@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Favoriler</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+  <nav class="menu">
+    <a href="index.html" class="logo">Kitaplığım</a>
+    <button class="tema-dugme" aria-label="Temayı değiştir">🌙</button>
+    <button class="menu-dugme" aria-label="Menüyü aç">&#9776;</button>
+
+    <ul class="menu-liste">
+      <li><a href="index.html">Ana Sayfa</a></li>
+      <li><a href="kitaplarim.html">Okuduklarım</a></li>
+      <li><a href="favoriler.html">Favoriler</a></li>
+      <li><a href="kesfet.html">Keşfet</a></li>
+      <li><a href="alintilar.html">Alıntılar</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <section class="sayfa-baslik">
+    <h1>Favori Kitaplarım</h1>
+    <p>En sevdiğim kitaplar burada.</p>
+  </section>
+
+  <section class="liste-arama">
+    <label for="liste-ara">Favorilerimde ara</label>
+    <input type="search" id="liste-ara" placeholder="Kitap veya yazar adı">
+  </section>
+
+  <!-- Yıldızlı kitaplar burada görünecek -->
+  <section class="kitap-listesi sadece-favoriler"></section>
+</main>
+
+<footer>
+  <p>© 2026 Hayriye Nur Yıldızoğlu · CEN303 Final Projesi</p>
+</footer>
+
+<script src="js/main.js"></script>
+<script src="js/kitaplarim.js"></script>
+</body>
+</html>

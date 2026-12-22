@@ -1,6 +1,7 @@
 const kitapListesi = document.querySelector(".kitap-listesi");
 const listeAra = document.querySelector("#liste-ara");
-
+// Favoriler sayfasında mıyız? (true ya da false)
+const favoriSayfasi = kitapListesi.classList.contains("sadece-favoriler");
 // Kayıtlı kitapları tarayıcıdan oku, hiç yoksa boş liste kullan
 const kitaplar = JSON.parse(localStorage.getItem("kitaplar")) || [];
 
@@ -51,7 +52,12 @@ function dugmeleriOlustur(kitap) {
 
   const kutu = document.createElement("div");
   kutu.classList.add("kart-dugmeleri");
-  kutu.append(favoriDugme, silDugme);
+   kutu.append(favoriDugme);
+
+  // Sil düğmesi sadece Okuduklarım sayfasında olsun
+  if (!favoriSayfasi) {
+    kutu.append(silDugme);
+  }
   return kutu;
 }
 
@@ -81,19 +87,26 @@ function kartOlustur(kitap) {
   return kart;
 }
 
-// Arama kutusuna uyan kitapları gösterir
+// Sayfaya ve arama kutusuna uyan kitapları gösterir
 function kitaplariGoster() {
   const aranan = listeAra.value.trim().toLocaleLowerCase("tr");
 
-  const uyanlar = kitaplar.filter(function (kitap) {
+  // Favoriler sayfasında sadece yıldızlı kitapları al
+  const sayfaKitaplari = kitaplar.filter(function (kitap) {
+    return !favoriSayfasi || kitap.favori;
+  });
+
+  const uyanlar = sayfaKitaplari.filter(function (kitap) {
     const adVeYazar = (kitap.ad + " " + kitap.yazar).toLocaleLowerCase("tr");
     return adVeYazar.includes(aranan);
   });
 
   kitapListesi.textContent = "";
 
-  if (kitaplar.length === 0) {
-    kitapListesi.textContent = "Henüz kitap eklemedin. Yukarıdan bir kitap ara.";
+  if (sayfaKitaplari.length === 0) {
+    kitapListesi.textContent = favoriSayfasi
+      ? "Henüz favori kitabın yok. Okuduklarım sayfasından ekleyebilirsin."
+      : "Henüz kitap eklemedin. Yukarıdan bir kitap ara.";
   } else if (uyanlar.length === 0) {
     kitapListesi.textContent = "Listende böyle bir kitap yok.";
   }
