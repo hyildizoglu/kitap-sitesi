@@ -430,6 +430,37 @@ button.dugme {
 .alinti-mesaj {
   margin-top: 12px;
 }
+/* Kayıt ve giriş */
+.uyelik {
+  max-width: 460px;
+  margin: 0 auto;
+  padding: 0 20px 60px;
+}
+
+.uyelik .kitap-formu {
+  margin-top: 0;
+  box-shadow: var(--golge);
+}
+
+.uyelik .hata {
+  display: block;
+}
+
+.uyelik-mesaj,
+.uyelik-gecis {
+  margin-top: 12px;
+}
+
+.uyelik-gecis a {
+  color: var(--ana-renk);
+  text-decoration: underline;
+}
+
+.hos-geldin {
+  margin: 16px 0;
+  font-size: 1.3rem;
+  font-weight: bold;
+}
 /* Tablet */
 @media (max-width: 900px) {
   .ozellikler {
