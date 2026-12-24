@@ -16,7 +16,7 @@ kitaplar.forEach(function (kitap) {
   secenek.value = kitap.ad;
   kitapOnerileri.append(secenek);
 });
-
+// Alıntı listesini tarayıcıya kaydeder
 function alintilariKaydet() {
   localStorage.setItem("alintilar", JSON.stringify(alintilar));
 }
@@ -53,7 +53,7 @@ function alintiKartiOlustur(alinti) {
   kart.append(yazi, kaynak, dugmeler);
   return kart;
 }
-
+// Listeyi temizleyip bütün alıntıları yeniden gösterir
 function alintilariGoster() {
   alintiListesi.textContent = "";
 

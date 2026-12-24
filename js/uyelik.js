@@ -27,7 +27,7 @@ async function sifreyiKaristir(kullaniciAdi, sifre) {
   return Array.from(new Uint8Array(sonuc)).join("-");
 }
 
-// Kayıt sayfası
+// // yeni üye kaydı ve form doğrulama yapılır
 if (kayitFormu) {
   const eposta = document.querySelector("#kayit-eposta");
   const ad = document.querySelector("#kayit-ad");
@@ -86,7 +86,7 @@ if (kayitFormu) {
   });
 }
 
-// Giriş sayfası
+// Giriş formunu kontrol et, doğruysa içeri al
 if (girisFormu) {
   const ad = document.querySelector("#giris-ad");
   const sifre = document.querySelector("#giris-sifre");
@@ -107,7 +107,7 @@ if (girisFormu) {
   });
 }
 
-// Ana sayfa: giriş yapıldıysa düğmeler yerine karşılama yazısı çıkar
+// Ana sayfa: giriş yapıldıysa düğmeler yerine karşılama yazısı olsun
 if (hosGeldin) {
   const girisYapan = localStorage.getItem("girisYapan");
   const girisDugmeleri = document.querySelector(".giris-dugmeleri");

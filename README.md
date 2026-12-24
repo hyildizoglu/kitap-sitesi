@@ -3,7 +3,7 @@
 # Proje Bağlantıları 
 
 -  **Site linki** : https://hyildizoglu.github.io/kitap-sitesi/
-- **Github repo linki** : https://github.com/hyildizoglu/kitap-sitesi
+- **GitHub repo linki** : https://github.com/hyildizoglu/kitap-sitesi
 
 # Proje Sahibi
 
@@ -11,24 +11,24 @@ Hayriyenur Yıldızoğlu -231401031
 
 # Projenin yapılış amacı
 
-- - Okuduğum kitapların listesini tutmak ve bunları istediğim zaman görüntüleyebilmek, ayrıca favori kitaplarımı da bir listeye ekleyip istediğim zaman listeden bakabilmek için, işimi kolaylaştırsın diye yaptım.
+- Okuduğum kitapların listesini tutmak ve bunları istediğim zaman görüntüleyebilmek, ayrıca favori kitaplarımı da bir listeye ekleyip istediğim zaman listeden bakabilmek için, işimi kolaylaştırsın diye yaptım.
 - Onun haricinde bana da kitap önerileri sunan ve kitaplardaki beğendiğim cümleleri not alabileceğim sayfalar da ekledim. Günlük hayatta kullanabileceğim bir site yaptım.
 
 ## Projedeki sayfaların açıklamaları
 
-- **Ana Sayfa (index.html):** Siteye girince açılan ilk sayfa, içinde sitenin ne işe yaradığını açıklayan yazı , üye olmak/giriş yapmak icin butonlar ve sitenin özelliklerinin yazdığı ( kitap asistanı, Favoriler ve Alıntılar) kartlar bulunuyor.
+- **Ana Sayfa (index.html):** Siteye girince açılan ilk sayfa, içinde sitenin ne işe yaradığını açıklayan yazı, üye olmak/giriş yapmak için butonlar ve sitenin özelliklerinin yazdığı (kitap asistanı, Favoriler ve Alıntılar) kartlar bulunuyor.
 - **Okuduklarım (kitaplarim.html):** Sitenin en önemli sayfası, kitap asistanı sayesinde yazdığımız kitabın adı ile internette arama yapıp bize sonuçlar getiriyor. Bu sonuçlarda kitap adı, kitap resmi ve yazarı yazıyor. Aradığımızı seçtikten sonra düzeltme yapmak için bir form açılıyor; kitabın adında, yazarında, tarihinde, konusunda ve özetinde değişiklik yapabiliriz. Sonra kaydet deyip okuduklarım sayfasına ekliyoruz.
 - **Favoriler (favoriler.html):**  Okuduklarım sayfasında favoriler olarak ekleyebileceğimiz buton var ona ekledikten sonra ayrı bir sayfada sevdiğimiz kitapları tutabiliyoruz.
-- **Keşfet (kesfet.html):** 7 tür ekledim , bu türlerden birisini seçip yüzlerce kitabı görebiliyorum. Eğer beğendiğim olursa karttaki butona basarak okuduklarım sayfasına yönlendiriyor. Orda da kitabın okuduklarım sayfasında belirttiğim özellikleri değiştirip ekleyebiliyoruz.
-- **Alıntılar (alintilar.html):** Okuduğum kitapta hoşuma giden cümleleri alıntı şeklinde not edebileceğim bir sayfa , kitabın adı ve istersek sayfa numarası ile tutuluyor.
-- **Kayıt Ol (kayit.html):** E-posta, kullanıcı adı ve şifre ile üye olunuyor , yanlış veya eksik veri kullanılırsa hata yazısı çıkar ve aynı kullanıcı adı ikinci kez kullanılamıyor.
+- **Keşfet (kesfet.html):** 7 tür ekledim, bu türlerden birisini seçip yüzlerce kitabı görebiliyorum. Eğer beğendiğim olursa karttaki butona basarak okuduklarım sayfasına yönlendiriyor. Orada da kitabın okuduklarım sayfasında belirttiğim özellikleri değiştirip ekleyebiliyoruz.
+- **Alıntılar (alintilar.html):** Okuduğum kitapta hoşuma giden cümleleri alıntı şeklinde not edebileceğim bir sayfa, kitabın adı ve istersek sayfa numarası ile tutuluyor.
+- **Kayıt Ol (kayit.html):** E-posta, kullanıcı adı ve şifre ile üye olunuyor, yanlış veya eksik veri kullanılırsa hata yazısı çıkar ve aynı kullanıcı adı ikinci kez kullanılamıyor.
 - **Giriş Yap (giris.html):** kullanıcı adı ve şifre ile giriş yapılıyor.
-- Bütün sayfalarda üst menu de telefonda acılan ☰ menu ve gece/gunduz teması bulunuyor.
+- Bütün sayfalarda üst menü, telefonda açılan ☰ menü ve gece/gündüz teması bulunuyor.
 
 ## Hangi şart nerede?
 
 ### HTML
-- **Ortak menü (index.html, 13. satır):** Bütün sayfalarda aynı menü var bunun sayesinde sayfalar arasında geçiş var.
+- **Ortak menü (index.html, 13. satır):** Bütün sayfalarda aynı menü var, bunun sayesinde sayfalar arasında geçiş var.
 - **Anlamlı etiketler (index.html, 12, 27, 28, 40 ve 57. satırlar):** Sayfanın bölümlerini header, main, section, article ve footer etiketleriyle ayırdım.
 - **Viewport (index.html, 6. satır):** Sitenin telefon ekranına uygun boyutta açılmasını sağlıyor.
 - **Form ve doğrulama özellikleri (kayit.html, 35-49. satırlar):** Kayıt formunda required, minlength ve type="email" gibi özellikler kullandım.
@@ -63,7 +63,7 @@ Hayriyenur Yıldızoğlu -231401031
 - **textContent kullanımı (js/alintilar.js, 30. satır):** Kullanıcının yazdığı metin sayfaya düz yazı olarak ekleniyor, içine kod yazılsa bile çalışmıyor.
 - **API anahtarı:** Kullandığım servisler anahtar istemediği için depoda gizli bir bilgi bulunmuyor.
 
-# Kullandığım Api'ler 
+# Kullandığım API'ler 
 
 - **Open Library (https://openlibrary.org):** Kitapları  aramak, Keşfet sayfasında kitap önerileri almak  ve kapak resimlerini getirmek amacıyla  kullandım.
 - **Türkçe Vikipedi (https://tr.wikipedia.org):** Seçtiğim kitabın özetini getirmek için kullandım.
@@ -72,18 +72,18 @@ Hayriyenur Yıldızoğlu -231401031
 
 # Yapay Zeka Kullanımı
 
-- Projeyi planladım , yapmak istediklerimi oluşturdum. Yapay zekayı kullanarak projeyi hangi sırayla yapmam lazım onun planını yani yol haritasını oluşturdum.
+- Projeyi planladım, yapmak istediklerimi oluşturdum. Yapay zekayı kullanarak projeyi hangi sırayla yapmam lazım onun planını yani yol haritasını oluşturdum.
 
-- Logo yapımında yapay zekayı kullandım hazır bir logo almamak için hem yapay zekadan yardım aldım hemde nasıl yapılacağını öğrenmiş oldum.
+- Logo yapımında yapay zekayı kullandım hazır bir logo almamak için hem yapay zekadan yardım aldım hem de nasıl yapılacağını öğrenmiş oldum.
  
-- README dosyasında nasıl doğru kullanımlarla ( kalın harf , madde işareti, başlık, resim nasıl eklenir 
- gibi ) yazacağımı yardım aldım.
+- README dosyasında nasıl doğru kullanımlarla (kalın harf, madde işareti, başlık, resim nasıl eklenir 
+ gibi) yazacağımı yardım aldım.
 
-- Apileri nasıl entegre edeceğimi ondan öğrendim o gösterdi bende yaptım.
+- API'leri nasıl entegre edeceğimi ondan öğrendim o gösterdi ben de yaptım.
 
-- Githubta nasıl projeyi canlıya alırım diye yardım istedim yol gösterdi bende yaptım.
+- GitHub'da nasıl projeyi canlıya alırım diye yardım istedim yol gösterdi ben de yaptım.
 
-- Yanlış yazdığım kodlar varsa , yada yazıpta yapamadığım css temaları , renkler yapay zekadan yardım aldım. En çok zorlandığım ve yardımla öğrendiğim yerler:
+- Yanlış yazdığım kodlar varsa, ya da yazıp da yapamadığım css temaları, renkler yapay zekadan yardım aldım. En çok zorlandığım ve yardımla öğrendiğim yerler:
 
 - **API'den bilgi alma (js/asistan.js, 7. satır):** Yazılan kitap adını Open Library'ye gönderip gelen sonuçları almayı öğrendim. İnternetten cevap hemen gelmediği için async/await kullanmak gerekiyormuş.
 - **Hata durumları (js/asistan.js, 54-68. satırlar):** İnternet kesilirse site bozulmasın diye try/catch kullandım. Bir sorun olunca kullanıcıya mesaj gösteriliyor.

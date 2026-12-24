@@ -4,7 +4,7 @@ const listeAra = document.querySelector("#liste-ara");
 const favoriSayfasi = kitapListesi.classList.contains("sadece-favoriler");
 // Kayıtlı kitapları tarayıcıdan oku, hiç yoksa boş liste kullan
 const kitaplar = JSON.parse(localStorage.getItem("kitaplar")) || [];
-
+// Kapak varsa resmini, yoksa "Kapak yok" yazısını kutucuk olarak döndürür
 function kapakOlustur(kitap) {
   if (kitap.kapak === "") {
     const kutu = document.createElement("div");
@@ -19,12 +19,12 @@ function kapakOlustur(kitap) {
   return resim;
 }
 
-// Kitap listesini tarayıcıya kaydeder
+// listeyi tarayıcıya kaydet
 function listeyiKaydet() {
   localStorage.setItem("kitaplar", JSON.stringify(kitaplar));
 }
 
-// Kartın altındaki Favori ve Sil düğmelerini yapar
+// favori ve sil butonlarını oluştur
 function dugmeleriOlustur(kitap) {
   const favoriDugme = document.createElement("button");
   favoriDugme.textContent = kitap.favori ? "★ Favorimde" : "☆ Favorilere ekle";
@@ -54,13 +54,13 @@ function dugmeleriOlustur(kitap) {
   kutu.classList.add("kart-dugmeleri");
    kutu.append(favoriDugme);
 
-  // Sil düğmesi sadece Okuduklarım sayfasında olsun
+  // sil butonu sadece okuduklarım sayfasında görünsün
   if (!favoriSayfasi) {
     kutu.append(silDugme);
   }
   return kutu;
 }
-
+// kapak, bilgiler ve butonları kartta birleştir
 function kartOlustur(kitap) {
   const kart = document.createElement("article");
   kart.classList.add("kitap-kart");
@@ -87,11 +87,11 @@ function kartOlustur(kitap) {
   return kart;
 }
 
-// Sayfaya ve arama kutusuna uyan kitapları gösterir
+// filtreye ve aramaya uyan kitapları listele
 function kitaplariGoster() {
   const aranan = listeAra.value.trim().toLocaleLowerCase("tr");
 
-  // Favoriler sayfasında sadece yıldızlı kitapları al
+  // favorilerde sadece yıldızlıları getir
   const sayfaKitaplari = kitaplar.filter(function (kitap) {
     return !favoriSayfasi || kitap.favori;
   });
@@ -116,14 +116,14 @@ function kitaplariGoster() {
   });
 }
 
-// Yeni kitabı listeye ekler ve kaydeder
+// Yeni kitabı ekle ve kaydet
 function kitapEkle(kitap) {
   kitaplar.push(kitap);
   listeyiKaydet();
   kitaplariGoster();
 }
 
-// Arama kutusuna her harf yazıldığında listeyi yenile
+// Aramaya yazdıkça listeyi güncelle
 listeAra.addEventListener("input", kitaplariGoster);
 
 kitaplariGoster();

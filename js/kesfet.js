@@ -108,9 +108,9 @@ async function kitaplariGetir() {
   dahaDugme.disabled = false;
 }
 
-// Türe basınca listeyi temizler ve baştan başlar
+// Türe basınca listeyi temizler ve yeni türün kitaplarını getirir
 function turuGoster(tur, basilanDugme) {
-  // Önce eski seçimi kaldır, sonra basılan düğmeyi işaretle
+  // Önce eski seçimi kaldır, sonra basılan düğmeyi işaretler
   document.querySelectorAll(".tur-dugmeleri button").forEach(function (dugme) {
     dugme.classList.remove("secili");
   });
@@ -126,7 +126,7 @@ function turuGoster(tur, basilanDugme) {
 
 dahaDugme.addEventListener("click", kitaplariGetir);
 
-// Her tür için bir düğme yap
+// Her kitap türü için bir düğme  yap
 kitapTurleri.forEach(function (tur) {
   const dugme = document.createElement("button");
   dugme.textContent = tur.ad;

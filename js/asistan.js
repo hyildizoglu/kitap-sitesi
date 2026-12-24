@@ -91,7 +91,7 @@ async function ozetGetir(ad) {
 }
 // Özette geçen türleri bulup konu olarak verir
 const turler = ["Roman", "Polisiye", "Bilim kurgu", "Fantastik", "Distopik", "Psikolojik", "Macera", "Şiir", "Öykü", "Masal", "Felsefe", "Biyografi", "Aşk"];
-
+// Özette geçen türleri bulup aralarına virgül koyarak verir
 function konuBul(ozet) {
   const kucukOzet = ozet.toLocaleLowerCase("tr");
 
